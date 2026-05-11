@@ -225,5 +225,3 @@ Este projeto foi estruturado em alinhamento com os requisitos da **ISO 9001:2015
 - **Lean Thinking** — Womack & Jones: identificação e eliminação de desperdícios
 
 ---
-
-*Grupo [Empresa] · Av. Copacabana, 268, Sala 701, Alphaville — Barueri/SP*
