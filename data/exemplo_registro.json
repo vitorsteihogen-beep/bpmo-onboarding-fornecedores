@@ -1,0 +1,26 @@
+{
+  "descricao": "Payload de exemplo para integração com o validador via API ou importação em lote.",
+  "documentos": [
+    {
+      "codigo": "HLD-PRO-COM-001",
+      "titulo": "Processo de Onboarding de Novos Fornecedores",
+      "responsavel": "Vitor Steihogen",
+      "versao": "1.0",
+      "status": "Em elaboração"
+    },
+    {
+      "codigo": "HLD-PRC-COM-002",
+      "titulo": "Procedimento de Qualificação de Fornecedores",
+      "responsavel": "Vitor Steihogen",
+      "versao": "0.1",
+      "status": "Rascunho"
+    },
+    {
+      "codigo": "HLD-POL-COM-001",
+      "titulo": "Política de Relacionamento com Fornecedores",
+      "responsavel": "Vitor Steihogen",
+      "versao": "0.1",
+      "status": "Rascunho"
+    }
+  ]
+}

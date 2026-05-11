@@ -1,0 +1,36 @@
+name: CI — Validador BPMO
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Testes unitários
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Executar testes unitários
+        run: python -m unittest discover -s tests -v
+
+      - name: Executar demo do validador
+        run: python src/validador_documentos.py
+
+      - name: Verificar log de auditoria gerado
+        run: |
+          test -f logs/auditoria.json && echo "Log de auditoria gerado com sucesso." || exit 1
+          python -c "import json; d=json.load(open('logs/auditoria.json')); print(f\"Registros: {d['resumo']['total']} | Aprovados: {d['resumo']['aprovados']} | Rejeitados: {d['resumo']['rejeitados']}\")"
